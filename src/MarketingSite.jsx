@@ -16,14 +16,10 @@ const navigation = [
 ]
 
 const services = [
-  { icon: 'globe', title: 'Website Development', description: 'Fast, responsive websites that make a great first impression and turn visitors into customers.' },
   { icon: 'code', title: 'Software Development', description: 'Purpose-built software designed around your workflows, goals and growing business.' },
-  { icon: 'phone', title: 'Mobile App Development', description: 'Intuitive mobile experiences that keep your business connected to customers on the go.' },
   { icon: 'sparkles', title: 'AI Solutions', description: 'Practical artificial intelligence that helps your team work smarter and make better decisions.' },
   { icon: 'automation', title: 'AI Automation', description: 'Let intelligent workflows handle repetitive tasks while your team focuses on meaningful work.' },
-  { icon: 'receipt', title: 'GST & Tax Software', description: 'Simplify everyday tax and GST tasks with tools made for clarity and control.' },
   { icon: 'wallet', title: 'Billing Software', description: 'Create invoices, track payments and keep your business billing organized.' },
-  { icon: 'users', title: 'CRM Software', description: 'Manage customer relationships, follow-ups and opportunities in one clear workspace.' },
   { icon: 'chart', title: 'Digital Marketing', description: 'Build your online presence and reach the right audience with focused digital campaigns.' },
   { icon: 'support', title: 'IT Support', description: 'Dependable technical guidance to help your systems stay productive and connected.' },
 ]

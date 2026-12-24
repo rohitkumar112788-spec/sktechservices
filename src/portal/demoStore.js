@@ -37,7 +37,7 @@ const initialData = {
   ],
   messages: [
     { id: 'MSG-091', name: 'Neha Kulkarni', email: 'neha@example.com', phone: '+91 98111 22233', service: 'AI Solutions', message: 'We are exploring an AI assistant for customer support.', receivedAt: '2026-08-19', status: 'New' },
-    { id: 'MSG-090', name: 'Dev Malhotra', email: 'dev@example.com', phone: '+91 98222 11144', service: 'Website Development', message: 'Could you share more about your website development process?', receivedAt: '2026-08-18', status: 'Replied' },
+    { id: 'MSG-090', name: 'Dev Malhotra', email: 'dev@example.com', phone: '+91 98222 11144', service: 'Software Development', message: 'Could you share more about your software development process?', receivedAt: '2026-08-18', status: 'Replied' },
   ],
 }
 
