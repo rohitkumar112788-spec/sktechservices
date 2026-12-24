@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import heroLayers from './assets/hero.png'
 import { addContactMessage } from './portal/demoStore.js'
 
 const whatsappNumber = '919876543210'
@@ -165,6 +166,7 @@ function MarketingSite() {
           </div>
 
           <div className="hero-art" aria-label="Digital technology illustration">
+            <img className="hero-art-illustration" src={heroLayers} alt="" aria-hidden="true" />
             <div className="art-glow" />
             <div className="art-grid" />
             <div className="orbit orbit--outer" />
