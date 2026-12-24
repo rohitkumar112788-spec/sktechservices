@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import './App.css'
-import heroLayers from './assets/hero.png'
 import { addContactMessage } from './portal/demoStore.js'
 
 const whatsappNumber = '919876543210'
@@ -70,6 +69,85 @@ function Icon({ name, size = 22, className = '' }) {
       strokeLinejoin="round"
     >
       {iconArtwork[name]}
+    </svg>
+  )
+}
+
+function AIBrainIllustration() {
+  return (
+    <svg className="ai-brain-illustration" viewBox="0 0 620 500" aria-hidden="true">
+      <defs>
+        <radialGradient id="brain-aura">
+          <stop offset="0" stopColor="#638cff" stopOpacity=".25" />
+          <stop offset=".58" stopColor="#7b48db" stopOpacity=".1" />
+          <stop offset="1" stopColor="#091329" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="brain-surface" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#80e9ff" stopOpacity=".21" />
+          <stop offset=".48" stopColor="#4a71c9" stopOpacity=".13" />
+          <stop offset="1" stopColor="#ae73ff" stopOpacity=".2" />
+        </linearGradient>
+        <linearGradient id="brain-outline" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#9af5ff" />
+          <stop offset=".5" stopColor="#5c9dff" />
+          <stop offset="1" stopColor="#c08aff" />
+        </linearGradient>
+        <linearGradient id="brain-network" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#65eaff" />
+          <stop offset=".55" stopColor="#7c9dff" />
+          <stop offset="1" stopColor="#c17dff" />
+        </linearGradient>
+        <radialGradient id="brain-core">
+          <stop offset="0" stopColor="#e9fdff" stopOpacity=".95" />
+          <stop offset=".24" stopColor="#64e3ff" stopOpacity=".78" />
+          <stop offset="1" stopColor="#7667ff" stopOpacity="0" />
+        </radialGradient>
+        <filter id="brain-glow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="3.5" result="blur" />
+          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <ellipse className="brain-aura" cx="310" cy="247" rx="216" ry="202" fill="url(#brain-aura)" />
+      <ellipse className="brain-orbit brain-orbit--outer" cx="310" cy="266" rx="267" ry="95" />
+      <ellipse className="brain-orbit brain-orbit--inner" cx="310" cy="266" rx="222" ry="66" />
+      <path
+        className="brain-hemisphere"
+        d="M307 119c-16-18-39-24-58-13-18-11-43-5-51 14-23-3-41 13-39 34-21 12-25 37-12 55-16 20-10 45 8 59-10 22 2 45 22 54 0 24 22 39 44 31 16 19 43 18 61 5 11 10 23 14 35 10V126c-3-4-6-6-10-7Z"
+        fill="url(#brain-surface)"
+        stroke="url(#brain-outline)"
+      />
+      <path
+        className="brain-hemisphere"
+        d="M313 119c16-18 39-24 58-13 18-11 43-5 51 14 23-3 41 13 39 34 21 12 25 37 12 55 16 20 10 45-8 59 10 22-2 45-22 54 0 24-22 39-44 31-16 19-43 18-61 5-11 10-23 14-35 10V126c3-4 6-6 10-7Z"
+        fill="url(#brain-surface)"
+        stroke="url(#brain-outline)"
+      />
+      <g className="brain-folds">
+        <path d="M292 133c-20-15-42-9-47 8-20-5-34 10-29 26-18 8-22 25-11 39-15 17-8 34 6 42-8 18 1 32 17 35 4 18 21 26 37 17 8 15 21 19 34 13" />
+        <path d="M328 133c20-15 42-9 47 8 20-5 34 10 29 26 18 8 22 25 11 39 15 17 8 34-6 42 8 18-1 32-17 35-4 18-21 26-37 17-8 15-21 19-34 13" />
+        <path d="M284 202c-16-10-31-4-33 11-17 1-23 16-14 28-11 13-7 27 7 32m92-71c16-10 31-4 33 11 17 1 23 16 14 28 11 13 7 27-7 32" />
+      </g>
+      <path className="brain-seam" d="M310 121c-8 30 7 49-2 76 9 25-8 47 2 71-9 25 7 46 0 72 4 12 3 21 0 31" />
+      <g className="brain-network" filter="url(#brain-glow)">
+        <path d="m292 158-28 15-17-8-22 22-20-1-18 22 13 19-22 19 18 20 19-8 17 25 23-9 18 23 27-9" />
+        <path d="m288 189-26 8-15 20-22-5-18 20 15 18-5 23 23 7 9 25 29 2" />
+        <path d="m328 158 28 15 17-8 22 22 20-1 18 22-13 19 22 19-18 20-19-8-17 25-23-9-18 23-27-9" />
+        <path d="m332 189 26 8 15 20 22-5 18 20-15 18 5 23-23 7-9 25-29 2" />
+      </g>
+      <g className="brain-nodes" filter="url(#brain-glow)">
+        <circle cx="264" cy="173" r="4" /><circle cx="225" cy="186" r="3.5" /><circle cx="187" cy="208" r="4" />
+        <circle cx="200" cy="255" r="3.5" /><circle cx="229" cy="246" r="4" /><circle cx="247" cy="297" r="3.5" />
+        <circle cx="356" cy="173" r="4" /><circle cx="395" cy="186" r="3.5" /><circle cx="433" cy="208" r="4" />
+        <circle cx="420" cy="255" r="3.5" /><circle cx="391" cy="246" r="4" /><circle cx="373" cy="297" r="3.5" />
+      </g>
+      <circle className="brain-core" cx="310" cy="248" r="67" fill="url(#brain-core)" />
+      <circle className="brain-core-point" cx="310" cy="248" r="6" />
+      <path className="brain-signal" d="M72 250h58l17-17h39m304 0h-39l-17 17h-39M108 331h83l18-18m202 0 18 18h83" />
+      <g className="brain-satellites">
+        <circle cx="145" cy="233" r="4" /><circle cx="490" cy="233" r="4" />
+        <circle cx="209" cy="313" r="3" /><circle cx="411" cy="313" r="3" />
+        <circle cx="108" cy="250" r="2" /><circle cx="512" cy="250" r="2" />
+      </g>
     </svg>
   )
 }
@@ -148,54 +226,42 @@ function MarketingSite() {
       </header>
 
       <main>
-        <section className="hero section-wrap" id="home">
-          <div className="hero-copy">
-            <a className="availability" href="#contact"><span className="status-dot" /> Your ideas, built for what&apos;s next <Icon name="arrow" size={14} /></a>
-            <h1>Your Technology Partner for <span>Digital Growth</span></h1>
-            <p className="hero-description">
-              Thoughtful technology. Practical solutions. We help ambitious businesses turn everyday challenges into digital opportunities.
-            </p>
-            <div className="hero-actions">
-              <a className="button" href="#contact">Get Started <Icon name="arrow" size={17} /></a>
-              <a className="button button--outline" href="#services">Explore Services <span className="play-icon">↓</span></a>
-            </div>
-            <div className="hero-proof">
-              <span className="proof-icon"><Icon name="check" size={15} /></span>
-              <span>Technology that works as hard as you do</span>
-            </div>
-          </div>
-
-          <div className="hero-art" aria-label="Digital technology illustration">
-            <img className="hero-art-illustration" src={heroLayers} alt="" aria-hidden="true" />
-            <div className="art-glow" />
-            <div className="art-grid" />
-            <div className="orbit orbit--outer" />
-            <div className="orbit orbit--inner" />
-            <div className="orbit-node orbit-node--one" />
-            <div className="orbit-node orbit-node--two" />
-            <div className="dashboard-card">
-              <div className="dashboard-top"><span className="dashboard-symbol">S.</span><span className="dashboard-live"><span className="status-dot" /> All systems ready</span><span className="dashboard-dots">•••</span></div>
-              <div className="dashboard-label">YOUR BUSINESS, IN SYNC</div>
-              <div className="dashboard-title">Room to grow.<br /><span>Tools to get there.</span></div>
-              <div className="dashboard-chart">
-                <div className="chart-labels"><span>Smart workflows</span><span>+32%</span></div>
-                <div className="chart-bars"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
-                <div className="chart-footer"><span>LESS BUSYWORK</span><span>MORE MOMENTUM ↗</span></div>
+        <section className="hero-stage" id="home">
+          <div className="hero section-wrap">
+            <div className="hero-copy">
+              <a className="availability" href="#contact"><span className="status-dot" /> Your ideas, built for what&apos;s next <Icon name="arrow" size={14} /></a>
+              <h1>Your Technology Partner for <span>Digital Growth</span></h1>
+              <p className="hero-description">
+                Thoughtful technology. Practical solutions. We help ambitious businesses turn everyday challenges into digital opportunities.
+              </p>
+              <div className="hero-actions">
+                <a className="button" href="#contact">Get Started <Icon name="arrow" size={17} /></a>
+                <a className="button button--outline" href="#services">Explore Services <span className="play-icon">↓</span></a>
+              </div>
+              <div className="hero-proof">
+                <span className="proof-icon"><Icon name="check" size={15} /></span>
+                <span>Technology that works as hard as you do</span>
               </div>
             </div>
-            <div className="float-chip float-chip--ai"><span className="chip-icon"><Icon name="sparkles" size={17} /></span><span>AI, made useful<small>Smarter workflows</small></span></div>
-            <div className="float-chip float-chip--web"><span className="chip-icon"><Icon name="globe" size={17} /></span><span>Built to connect<small>Digital experiences</small></span></div>
-            <div className="hero-art-caption">TECHNOLOGY, WITH PURPOSE <span>✳</span> BUILT AROUND YOU</div>
+
+            <div className="hero-art" role="img" aria-label="Futuristic AI brain surrounded by a holographic neural network">
+              <div className="art-glow" />
+              <div className="art-grid" />
+              <AIBrainIllustration />
+              <div className="brain-callout brain-callout--left"><span className="brain-callout-dot" /> NEURAL NETWORK</div>
+              <div className="brain-callout brain-callout--right"><Icon name="sparkles" size={14} /> AI, MADE USEFUL</div>
+              <div className="hero-art-caption">INTELLIGENCE IN MOTION <span>✳</span> BUILT AROUND YOU</div>
+            </div>
+            <a className="scroll-cue" href="#about"><span /> SCROLL TO EXPLORE</a>
           </div>
-          <a className="scroll-cue" href="#about"><span /> SCROLL TO EXPLORE</a>
         </section>
 
-        <section className="trust-strip" aria-label="What we help businesses do">
+        <section className="trust-strip" aria-label="What you can expect from S.K TECH SERVICES">
           <div className="trust-inner">
-            <span>ONE PARTNER FOR YOUR DIGITAL JOURNEY</span>
-            <div><Icon name="globe" size={17} /> Build your presence</div>
-            <div><Icon name="automation" size={17} /> Simplify your workflow</div>
-            <div><Icon name="chart" size={17} /> Grow with confidence</div>
+            <span>A PARTNER YOU CAN COUNT ON</span>
+            <div><Icon name="check" size={17} /> Solutions shaped around your business</div>
+            <div><Icon name="check" size={17} /> Clear communication, at every step</div>
+            <div><Icon name="check" size={17} /> Support that doesn&apos;t stop at launch</div>
           </div>
         </section>
 
@@ -237,9 +303,9 @@ function MarketingSite() {
         <section className="services section-space" id="services">
           <div className="section-wrap">
             <div className="section-heading section-heading--center">
-              <span className="eyebrow"><span /> HOW WE HELP</span>
-              <h2>The right tools for <span>what&apos;s next.</span></h2>
-              <p>From a single solution to a complete digital foundation, get the expertise your next chapter needs.</p>
+              <span className="eyebrow"><span /> S.K TECH SERVICES EXPERTISE</span>
+              <h2>Expertise for <span>what&apos;s next.</span></h2>
+              <p>Practical digital solutions, dependable software and support shaped around your business.</p>
             </div>
             <div className="service-grid">
               {services.map((service, index) => (
