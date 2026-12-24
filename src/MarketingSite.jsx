@@ -80,7 +80,7 @@ function Icon({ name, size = 22, className = '' }) {
 function Brand({ footer = false }) {
   return (
     <a className={`brand${footer ? ' brand--footer' : ''}`} href="#home" aria-label="S.K TECH SERVICES home">
-      <span className="brand-mark">S<span>.</span>K</span>
+      <img className="brand-logo" src="/sk-logo.png" alt="" />
       <span className="brand-copy">S.K TECH SERVICES<small>TECHNOLOGY THAT MOVES YOU</small></span>
     </a>
   )
