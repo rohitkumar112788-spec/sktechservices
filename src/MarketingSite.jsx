@@ -246,7 +246,7 @@ function MarketingSite() {
             <div className="service-grid">
               {services.map((service, index) => (
                 <article className="service-card" key={service.title}>
-                  <div className="service-card-top"><span className="service-icon"><Icon name={service.icon} size={21} /></span><span className="service-number">{String(index + 1).padStart(2, '0')}</span></div>
+                  <div className="service-card-top"><span className="service-icon"><Icon name={service.icon} size={23} /></span><span className="service-number">{String(index + 1).padStart(2, '0')}</span></div>
                   <h3>{service.title}</h3>
                   <p>{service.description}</p>
                   <a className="text-link" href="#contact" aria-label={`Discuss ${service.title}`}><span>Let&apos;s discuss</span><Icon name="arrow" size={16} /></a>
