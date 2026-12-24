@@ -16,12 +16,12 @@ const navigation = [
 ]
 
 const services = [
-  { icon: 'code', title: 'Software Development', description: 'Purpose-built software designed around your workflows, goals and growing business.' },
+  { icon: 'code', title: 'Software Solutions', description: 'Purpose-built software designed around your workflows, goals and growing business.' },
   { icon: 'sparkles', title: 'AI Solutions', description: 'Practical artificial intelligence that helps your team work smarter and make better decisions.' },
   { icon: 'automation', title: 'AI Automation', description: 'Let intelligent workflows handle repetitive tasks while your team focuses on meaningful work.' },
-  { icon: 'wallet', title: 'Billing Software', description: 'Create invoices, track payments and keep your business billing organized.' },
+  { icon: 'wallet', title: 'Billing & Business Software', description: 'Create invoices, track payments and keep your business billing organized.' },
   { icon: 'chart', title: 'Digital Marketing', description: 'Build your online presence and reach the right audience with focused digital campaigns.' },
-  { icon: 'support', title: 'IT Support', description: 'Dependable technical guidance to help your systems stay productive and connected.' },
+  { icon: 'support', title: 'Technical Support', description: 'Dependable technical guidance to help your systems stay productive and connected.' },
 ]
 
 const products = [
