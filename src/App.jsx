@@ -10,13 +10,13 @@ import WhatsAppButton from './WhatsAppButton.jsx'
 function GuestRoute({ children }) {
   const { account } = useAuth()
   if (!account) return children
-  return <Navigate to={account.role === 'admin' ? '/admin' : '/customer'} replace />
+  return <Navigate to={account.role === 'admin' ? '/admin/dashboard' : '/customer'} replace />
 }
 
 function ProtectedRoute({ role, children }) {
   const { account } = useAuth()
   if (!account) return <Navigate to={role === 'admin' ? '/admin/login' : '/login'} replace />
-  if (account.role !== role) return <Navigate to={account.role === 'admin' ? '/admin' : '/customer'} replace />
+  if (account.role !== role) return <Navigate to={account.role === 'admin' ? '/admin/dashboard' : '/customer'} replace />
   return children
 }
 
@@ -29,8 +29,9 @@ function PortalRoutes() {
           <Route path="/login" element={<GuestRoute><CustomerLogin /></GuestRoute>} />
           <Route path="/signup" element={<GuestRoute><CustomerSignUp /></GuestRoute>} />
           <Route path="/customer" element={<ProtectedRoute role="customer"><CustomerDashboard /></ProtectedRoute>} />
-          <Route path="/admin/login" element={<GuestRoute><AdminLogin /></GuestRoute>} />
-          <Route path="/admin" element={<ProtectedRoute role="admin"><AdminDashboard /></ProtectedRoute>} />
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin/dashboard" element={<ProtectedRoute role="admin"><AdminDashboard /></ProtectedRoute>} />
+          <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         <WhatsAppButton />
