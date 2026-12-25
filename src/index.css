@@ -55,3 +55,72 @@ textarea:focus-visible {
   background: rgba(91, 158, 234, 0.35);
   color: #fff;
 }
+
+.whatsapp-float {
+  position: fixed;
+  z-index: 40;
+  right: 24px;
+  bottom: 24px;
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(213, 255, 230, 0.75);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 32% 14%, rgba(255, 255, 255, 0.48), transparent 36%),
+    linear-gradient(145deg, #5ff39a 0%, #20cf70 42%, #07964c 100%);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.34),
+    0 0 20px rgba(40, 226, 119, 0.32),
+    inset 0 2px 3px rgba(255, 255, 255, 0.5),
+    inset 0 -4px 8px rgba(0, 90, 43, 0.32);
+  color: #fff;
+  transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease;
+}
+
+.whatsapp-float::before {
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: inherit;
+  content: '';
+  pointer-events: none;
+}
+
+.whatsapp-float svg {
+  position: relative;
+  width: 33px;
+  height: 33px;
+  filter: drop-shadow(0 1px 1px rgba(0, 83, 37, 0.32));
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-4px) scale(1.06);
+  filter: brightness(1.08);
+  box-shadow:
+    0 13px 28px rgba(0, 0, 0, 0.38),
+    0 0 29px rgba(40, 226, 119, 0.48),
+    inset 0 2px 3px rgba(255, 255, 255, 0.55),
+    inset 0 -4px 8px rgba(0, 90, 43, 0.32);
+}
+
+.whatsapp-float:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 520px) {
+  .whatsapp-float {
+    right: 17px;
+    bottom: 17px;
+    width: 56px;
+    height: 56px;
+  }
+
+  .whatsapp-float svg {
+    width: 30px;
+    height: 30px;
+  }
+}

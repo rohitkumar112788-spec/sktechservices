@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import './App.css'
 import { addContactMessage } from './portal/demoStore.js'
+import { whatsappNumber } from './WhatsAppButton.jsx'
 
-const whatsappNumber = '919876543210'
 const whatsappMessage = 'Hello S.K TECH SERVICES, I want to know about your services.'
 const currentYear = new Date().getFullYear()
 
@@ -381,9 +381,6 @@ function MarketingSite() {
         </div>
       </footer>
 
-      <a className="whatsapp-float" href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`} target="_blank" rel="noopener noreferrer" aria-label="Chat with S.K TECH SERVICES on WhatsApp">
-        <span className="whatsapp-float-icon">◔</span><span className="whatsapp-float-label">Chat with us</span>
-      </a>
     </div>
   )
 }

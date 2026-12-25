@@ -4,6 +4,7 @@ import { AuthProvider } from './portal/AuthContext.jsx'
 import useAuth from './portal/useAuth.js'
 import { AdminLogin, CustomerLogin, CustomerSignUp } from './portal/AuthPages.jsx'
 import { AdminDashboard, CustomerDashboard } from './portal/PortalDashboard.jsx'
+import WhatsAppButton from './WhatsAppButton.jsx'
 
 function GuestRoute({ children }) {
   const { account } = useAuth()
@@ -31,6 +32,7 @@ function PortalRoutes() {
           <Route path="/admin" element={<ProtectedRoute role="admin"><AdminDashboard /></ProtectedRoute>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        <WhatsAppButton />
       </AuthProvider>
     </BrowserRouter>
   )
