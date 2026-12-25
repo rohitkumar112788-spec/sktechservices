@@ -1,6 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import useAuth from './useAuth.js'
 import PortalIcon from './PortalIcons.jsx'
 import './AdminPortal.css'
 
@@ -48,6 +47,17 @@ const sections = {
   },
 }
 
+async function readAdminResponse(response) {
+  let body
+  try {
+    body = await response.json()
+  } catch {
+    throw new Error('The admin service returned an invalid response.')
+  }
+  if (!response.ok) throw new Error(body.error ?? 'The admin request failed.')
+  return body
+}
+
 function AdminBrand({ compact = false }) {
   return (
     <Link className={`admin-brand${compact ? ' admin-brand--compact' : ''}`} to="/" aria-label="S.K TECH SERVICES website">
@@ -58,6 +68,79 @@ function AdminBrand({ compact = false }) {
 }
 
 function AdminLogin() {
+  const navigate = useNavigate()
+  const [phase, setPhase] = useState('checking')
+  const [credentials, setCredentials] = useState({ setupToken: '', email: '', password: '', confirmPassword: '' })
+  const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    fetch('/api/admin/setup-status', {
+      headers: { Accept: 'application/json' },
+      cache: 'no-store',
+      signal: controller.signal,
+    })
+      .then(readAdminResponse)
+      .then((status) => {
+        if (status.setupRequired) {
+          setPhase(status.setupAvailable ? 'setup' : 'setup-disabled')
+        } else if (status.loginAvailable) {
+          setPhase('login')
+        } else {
+          setError('Admin setup is incomplete. Check the Worker database migration and ADMIN_SETUP_TOKEN configuration.')
+          setPhase('unavailable')
+        }
+      })
+      .catch((requestError) => {
+        if (requestError.name !== 'AbortError') {
+          setError(requestError.message || 'Admin authentication is unavailable. Check the Worker and D1 configuration.')
+          setPhase('unavailable')
+        }
+      })
+
+    return () => controller.abort()
+  }, [])
+
+  async function handleSubmit(event) {
+    event.preventDefault()
+    setError('')
+    setNotice('')
+    if (phase === 'setup' && credentials.password !== credentials.confirmPassword) {
+      setError('The passwords do not match.')
+      return
+    }
+
+    setBusy(true)
+    try {
+      const response = await fetch(phase === 'setup' ? '/api/admin/setup' : '/api/admin/login', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(phase === 'setup'
+          ? { setupToken: credentials.setupToken, email: credentials.email, password: credentials.password }
+          : { email: credentials.email, password: credentials.password }),
+      })
+      await readAdminResponse(response)
+
+      if (phase === 'setup') {
+        setCredentials({ setupToken: '', email: credentials.email, password: '', confirmPassword: '' })
+        setPhase('login')
+        setNotice('Initial administrator created. Sign in with the email and password you just set.')
+      } else {
+        navigate('/admin/dashboard', { replace: true })
+      }
+    } catch (requestError) {
+      setError(requestError.message || 'The admin request could not be completed.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const isSetup = phase === 'setup'
+  const formAvailable = phase === 'setup' || phase === 'login'
+
   return (
     <main className="admin-login">
       <section className="admin-login-aside">
@@ -67,7 +150,7 @@ function AdminLogin() {
           <h1>Clarity for every part of your business.</h1>
           <p>A focused workspace for managing services, customer relationships, and incoming enquiries.</p>
           <div className="admin-login-preview" aria-hidden="true">
-            <div className="admin-preview-top"><span>WORKSPACE OVERVIEW</span><span className="admin-preview-status"><i /> SECURE ACCESS</span></div>
+            <div className="admin-preview-top"><span>WORKSPACE OVERVIEW</span><span className="admin-preview-status"><i /> ADMIN CONSOLE</span></div>
             <div className="admin-preview-chart"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
             <div className="admin-preview-foot"><span>YOUR BUSINESS, IN BETTER VIEW</span><span>SK / ADMIN</span></div>
           </div>
@@ -79,20 +162,23 @@ function AdminLogin() {
         <div className="admin-login-top"><Link to="/">← Back to website</Link><span>ADMINISTRATOR ACCESS</span></div>
         <div className="admin-login-card">
           <span className="admin-login-icon"><PortalIcon name="lock" size={22} /></span>
-          <span className="admin-eyebrow">SECURE SIGN IN</span>
-          <h2>Admin portal</h2>
-          <p className="admin-login-description">Sign-in is unavailable until a server-side admin identity provider is configured.</p>
-          <div className="admin-login-fields" aria-disabled="true">
-            <label>Admin email<input type="email" placeholder="Unavailable until configured" disabled /></label>
-            <label>Password<input type="password" placeholder="Unavailable until configured" disabled /></label>
-          </div>
-          <div className="admin-auth-notice" role="status">
-            <PortalIcon name="lock" size={17} />
-            <span><strong>Authentication not configured</strong><small>This portal will not accept demo credentials or store passwords in this browser.</small></span>
-          </div>
-          <button type="button" className="admin-login-submit" disabled>
-            Sign in unavailable <PortalIcon name="arrow" size={16} />
-          </button>
+          <span className="admin-eyebrow">{isSetup ? 'ONE-TIME ADMIN SETUP' : 'SECURE SIGN IN'}</span>
+          <h2>{isSetup ? 'Create first admin' : 'Admin portal'}</h2>
+          <p className="admin-login-description">{isSetup
+            ? 'Use the one-time setup token configured as a Worker secret to create the first administrator.'
+            : 'Sign in using your administrator account. Authentication is verified by the Cloudflare Worker.'}</p>
+          {phase === 'checking' && <div className="admin-auth-notice" role="status"><PortalIcon name="lock" size={17} /><span><strong>Checking admin service</strong><small>Connecting to the server-side authentication service…</small></span></div>}
+          {phase === 'unavailable' && <div className="admin-auth-notice admin-auth-notice--error" role="alert"><PortalIcon name="lock" size={17} /><span><strong>Admin authentication unavailable</strong><small>{error}</small></span></div>}
+          {phase === 'setup-disabled' && <div className="admin-auth-notice admin-auth-notice--error" role="status"><PortalIcon name="lock" size={17} /><span><strong>Initial setup is not configured</strong><small>Configure a D1 database, apply migrations, and set ADMIN_SETUP_TOKEN in Cloudflare Workers.</small></span></div>}
+          {formAvailable && <form className="admin-login-form" onSubmit={handleSubmit}>
+            {isSetup && <label>One-time setup token<input type="password" autoComplete="off" value={credentials.setupToken} onChange={(event) => setCredentials({ ...credentials, setupToken: event.target.value })} minLength={32} maxLength={512} required /></label>}
+            <label>Admin email<input type="email" autoComplete="username" placeholder="admin@company.com" value={credentials.email} onChange={(event) => setCredentials({ ...credentials, email: event.target.value })} maxLength={254} required /></label>
+            <label>Password<input type="password" autoComplete={isSetup ? 'new-password' : 'current-password'} value={credentials.password} onChange={(event) => setCredentials({ ...credentials, password: event.target.value })} minLength={isSetup ? 12 : 1} maxLength={1024} required /></label>
+            {isSetup && <label>Confirm password<input type="password" autoComplete="new-password" value={credentials.confirmPassword} onChange={(event) => setCredentials({ ...credentials, confirmPassword: event.target.value })} minLength={12} maxLength={1024} required /></label>}
+            {error && <p className="admin-form-error" role="alert">{error}</p>}
+            {notice && <p className="admin-form-notice" role="status">{notice}</p>}
+            <button type="submit" className="admin-login-submit" disabled={busy}>{busy ? 'Please wait…' : isSetup ? 'Create administrator' : 'Sign in'} <PortalIcon name="arrow" size={16} /></button>
+          </form>}
           <Link className="admin-login-back" to="/">Return to S.K TECH SERVICES <span>→</span></Link>
         </div>
         <span className="admin-login-copyright">© {currentYear} S.K TECH SERVICES · ADMIN PORTAL</span>
@@ -112,16 +198,25 @@ function AdminStat({ label, icon }) {
   )
 }
 
-function AdminDashboard() {
-  const { account, logout } = useAuth()
+function AdminDashboard({ admin }) {
   const navigate = useNavigate()
   const [section, setSection] = useState('dashboard')
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [logoutError, setLogoutError] = useState('')
   const selectedSection = sections[section]
 
-  function signOut() {
-    logout()
-    navigate('/admin/login', { replace: true })
+  async function signOut() {
+    setLogoutError('')
+    try {
+      await readAdminResponse(await fetch('/api/admin/logout', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json' },
+      }))
+      navigate('/admin/login', { replace: true })
+    } catch (requestError) {
+      setLogoutError(requestError.message)
+    }
   }
 
   function selectSection(id) {
@@ -166,12 +261,13 @@ function AdminDashboard() {
             <span className="admin-connection"><i /> BACKEND NOT CONNECTED</span>
             <span className="admin-topbar-divider" />
             <span className="admin-user-avatar">SK</span>
-            <span className="admin-user"><strong>{account?.name ?? 'Administrator'}</strong><small>Admin access</small></span>
+            <span className="admin-user"><strong>{admin.email}</strong><small>Administrator</small></span>
             <button type="button" className="admin-topbar-logout" aria-label="Log out" onClick={signOut}><PortalIcon name="logout" size={17} /></button>
           </div>
         </header>
 
         <div className="admin-content">
+          {logoutError && <p className="admin-form-error admin-logout-error" role="alert">{logoutError}</p>}
           {section === 'dashboard' ? (
             <>
               <div className="admin-page-heading">
@@ -220,3 +316,53 @@ function AdminEmptyState({ title, description }) {
 }
 
 export { AdminDashboard, AdminLogin }
+
+function AdminRouteStatus({ children, message }) {
+  return (
+    <main className="admin-route-status">
+      <AdminBrand />
+      <div className="admin-auth-notice" role="status">
+        <PortalIcon name="lock" size={18} />
+        <span><strong>Admin session unavailable</strong><small>{message}</small></span>
+      </div>
+      {children}
+    </main>
+  )
+}
+
+export function ProtectedAdminDashboard() {
+  const navigate = useNavigate()
+  const [admin, setAdmin] = useState(null)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    const controller = new AbortController()
+    fetch('/api/admin/session', {
+      credentials: 'same-origin',
+      headers: { Accept: 'application/json' },
+      cache: 'no-store',
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        if (response.status === 401) {
+          navigate('/admin/login', { replace: true })
+          return null
+        }
+        return readAdminResponse(response)
+      })
+      .then((body) => {
+        if (body) setAdmin(body.admin)
+      })
+      .catch((requestError) => {
+        if (requestError.name !== 'AbortError') setError(requestError.message)
+      })
+
+    return () => controller.abort()
+  }, [navigate])
+
+  if (admin) return <AdminDashboard admin={admin} />
+  if (error) {
+    return <AdminRouteStatus message={error}><Link className="admin-login-back" to="/admin/login">Return to admin sign in <span>→</span></Link></AdminRouteStatus>
+  }
+  return <AdminRouteStatus message="Validating your server-side session…" />
+}

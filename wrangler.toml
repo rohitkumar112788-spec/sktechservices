@@ -1,0 +1,15 @@
+name = "sk-tech-services"
+main = "worker/index.js"
+compatibility_date = "2025-12-25"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/admin/*", "/admin", "/admin/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sk-tech-services-admin"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
