@@ -1,7 +1,5 @@
 const STORAGE_KEY = 'sk-tech-services-portal-demo-v1'
 
-export const DEMO_ADMIN_EMAIL = 'admin@sktechservices.in'
-export const DEMO_ADMIN_PASSWORD_HASH = '79684c49514101d67bed841700f514f80d3631e089cd628caa528720e76dbdde'
 export const DEMO_CUSTOMER_EMAIL = 'customer@sktechservices.in'
 export const DEMO_CUSTOMER_PASSWORD_HASH = '39c2e13ca59b2e8e455d9b7bddc477b49dc851430b9fa73f2cfeeccef82c4b3b'
 

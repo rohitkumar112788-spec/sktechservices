@@ -6,20 +6,18 @@ import PortalIcon from './PortalIcons.jsx'
 
 const currentYear = new Date().getFullYear()
 
-function AuthFrame({ children, eyebrow, title, description, admin = false }) {
+function AuthFrame({ children, eyebrow, title, description }) {
   return (
     <main className="portal-auth">
-      <section className={`auth-aside${admin ? ' auth-aside--admin' : ''}`}>
+      <section className="auth-aside">
         <Link className="portal-brand" to="/" aria-label="S.K TECH SERVICES home">
           <span className="portal-brand-mark">S<span>.</span>K</span>
           <span>S.K TECH SERVICES<small>YOUR DIGITAL PARTNER</small></span>
         </Link>
         <div className="auth-aside-content">
           <span className="auth-kicker"><span className="auth-kicker-dot" /> {eyebrow}</span>
-          <h1>{admin ? 'Your business, in better view.' : 'Good work starts with a clear view.'}</h1>
-          <p>{admin
-            ? 'A focused workspace for the people behind S.K TECH SERVICES.'
-            : 'Your projects, services and support — all in one place, whenever you need them.'}</p>
+          <h1>Good work starts with a clear view.</h1>
+          <p>Your projects, services and support — all in one place, whenever you need them.</p>
           <div className="auth-preview">
             <div className="auth-preview-head"><span>WORKSPACE OVERVIEW</span><span className="preview-live"><i /> DEMO</span></div>
             <div className="preview-bars"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
@@ -32,7 +30,7 @@ function AuthFrame({ children, eyebrow, title, description, admin = false }) {
       <section className="auth-main">
         <div className="auth-topline">
           <Link className="auth-back" to="/">← Back to website</Link>
-          <span className="auth-top-note">S.K TECH SERVICES <span>·</span> {admin ? 'ADMIN' : 'CLIENT PORTAL'}</span>
+          <span className="auth-top-note">S.K TECH SERVICES <span>·</span> CLIENT PORTAL</span>
         </div>
         <div className="auth-card-wrap">
           <div className="auth-heading">
@@ -51,7 +49,6 @@ function AuthFrame({ children, eyebrow, title, description, admin = false }) {
     </main>
   )
 }
-
 function PasswordInput({ label = 'Password', value, onChange, autoComplete = 'current-password', minLength }) {
   const [visible, setVisible] = useState(false)
 
@@ -180,49 +177,6 @@ export function CustomerSignUp() {
         <button className="portal-primary-button" type="submit" disabled={busy}>{busy ? 'Creating account…' : 'Create account'} <PortalIcon name="arrow" size={16} /></button>
       </form>
       <p className="auth-switch">Already have an account? <Link to="/login">Sign in <span>→</span></Link></p>
-    </AuthFrame>
-  )
-}
-
-export function AdminLogin() {
-  const navigate = useNavigate()
-  const { loginAdmin } = useAuth()
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [error, setError] = useState('')
-  const [busy, setBusy] = useState(false)
-
-  async function handleSubmit(event) {
-    event.preventDefault()
-    setError('')
-    setBusy(true)
-    try {
-      await loginAdmin(email, password)
-      navigate('/admin', { replace: true })
-    } catch (loginError) {
-      setError(loginError.message)
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  return (
-    <AuthFrame
-      admin
-      eyebrow="ADMINISTRATOR ACCESS"
-      title="Admin sign in"
-      description="This separate demo workspace is not linked from the customer portal."
-    >
-      <form className="portal-auth-form" onSubmit={handleSubmit}>
-        <label className="portal-field">
-          <span>Admin email</span>
-          <span className="field-control"><PortalIcon name="mail" size={17} /><input type="email" autoComplete="username" placeholder="admin@company.com" value={email} onChange={(event) => setEmail(event.target.value)} required /></span>
-        </label>
-        <PasswordInput value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" />
-        <FormError>{error}</FormError>
-        <button className="portal-primary-button" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in to admin'} <PortalIcon name="arrow" size={16} /></button>
-      </form>
-      <p className="auth-switch auth-switch--admin">Admin access is a local UI demo. Use a server-side identity provider before production.</p>
     </AuthFrame>
   )
 }

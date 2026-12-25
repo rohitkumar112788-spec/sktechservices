@@ -2,8 +2,6 @@ import { useState } from 'react'
 import AuthContext from './authContext.js'
 import {
   createId,
-  DEMO_ADMIN_EMAIL,
-  DEMO_ADMIN_PASSWORD_HASH,
   hashPassword,
   readDemoData,
   writeDemoData,
@@ -24,7 +22,15 @@ function saveSession(user) {
 
 function getSession() {
   const saved = window.sessionStorage.getItem(SESSION_KEY)
-  return saved ? JSON.parse(saved) : null
+  if (!saved) return null
+
+  const session = JSON.parse(saved)
+  if (session?.role !== 'customer') {
+    window.sessionStorage.removeItem(SESSION_KEY)
+    return null
+  }
+
+  return session
 }
 
 export function AuthProvider({ children }) {
@@ -68,23 +74,6 @@ export function AuthProvider({ children }) {
     setAccount(session)
   }
 
-  async function loginAdmin(email, password) {
-    const normalizedEmail = email.trim().toLowerCase()
-    const passwordHash = await hashPassword(password)
-
-    if (normalizedEmail !== DEMO_ADMIN_EMAIL || passwordHash !== DEMO_ADMIN_PASSWORD_HASH) {
-      throw new Error('Admin sign-in failed. Check the demo admin credentials.')
-    }
-
-    const session = saveSession({
-      id: 'admin-demo',
-      name: 'S.K. Administrator',
-      email: DEMO_ADMIN_EMAIL,
-      role: 'admin',
-    })
-    setAccount(session)
-  }
-
   function updateAccount(user) {
     const session = saveSession(user)
     setAccount(session)
@@ -101,7 +90,6 @@ export function AuthProvider({ children }) {
         account,
         loginCustomer,
         signUpCustomer,
-        loginAdmin,
         updateAccount,
         logout,
       }}
