@@ -4,14 +4,14 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 85px;
-  background: #070d18;
+  scroll-padding-top: 92px;
+  background: #050912;
 }
 
 body {
   min-height: 100vh;
   margin: 0;
-  background: #070d18;
+  background: #050912;
 }
 
 body,
